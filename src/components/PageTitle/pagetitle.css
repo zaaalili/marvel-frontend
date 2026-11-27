@@ -1,0 +1,11 @@
+.page-title-section {
+  border-bottom: 1px solid var(--black);
+  /* margin-bottom: 20px; */
+}
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 0;
+}

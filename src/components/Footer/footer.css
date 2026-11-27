@@ -1,0 +1,36 @@
+footer {
+  background-color: #ffffff;
+  padding: 40px 0;
+  margin-top: auto;
+}
+
+footer .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+footer p {
+  text-decoration: none;
+  /* text-transform: uppercase; */
+  /* letter-spacing: 1px; */
+  padding: 5px 15px;
+  border: 1px solid var(--black);
+  border-radius: 50px;
+  background-color: #ffffff;
+  color: #111111;
+  transition: all 0.2s ease;
+}
+
+footer span,
+footer a {
+  font-weight: 700;
+  color: var(--black);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer span:hover,
+footer a:hover {
+  color: var(--red);
+}

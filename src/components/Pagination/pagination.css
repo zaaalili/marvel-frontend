@@ -1,0 +1,16 @@
+.pagination-section {
+  border-bottom: 1px solid var(--black);
+  /* margin-bottom: 20px; */
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 0;
+}
+
+.black-button {
+  background-color: var(--black);
+  color: white;
+}
