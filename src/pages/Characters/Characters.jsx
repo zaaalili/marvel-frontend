@@ -11,7 +11,17 @@ import Pagination from "../../components/Pagination/Pagination";
 const Characters = () => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [page, setPage] = useState(1);
+  //   const [search, setSearch] = useState("");
+
+  // Récupération query "page" dans l'URL
+  const [currentQueryParameters, setSearchParams] = useSearchParams();
+  const page = Number(currentQueryParameters.get("page")) || 1;
+
+  // Fonction setPage qui change l'URL
+  const setPage = (newPage) => {
+    setSearchParams({ page: newPage });
+    window.scrollTo(0, 0);
+  };
 
   useEffect(() => {
     const fetchData = async () => {

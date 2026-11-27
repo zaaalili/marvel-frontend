@@ -1,21 +1,32 @@
 import "./comics.css";
 
+import { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import axios from "axios";
+
 // Import components
 import PageTitle from "../../components/PageTitle/PageTitle";
-
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import axios from "axios";
+import Pagination from "../../components/Pagination/Pagination";
 
 const Comics = () => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  // Récupération query "page" dans l'URL
+  const [currentQueryParameters, setSearchParams] = useSearchParams();
+  const page = Number(currentQueryParameters.get("page")) || 1;
+
+  // Fonction setPage qui change l'URL
+  const setPage = (newPage) => {
+    setSearchParams({ page: newPage });
+    window.scrollTo(0, 0);
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `https://site--marvel-backend--76lhlqrxwg68.code.run/comics`,
+          `https://site--marvel-backend--76lhlqrxwg68.code.run/comics?page=${page}`,
         );
         // console.log(response.data);
         setData(response.data);
@@ -58,6 +69,7 @@ const Comics = () => {
           })}
         </div>
       </div>
+      <Pagination data={data} page={page} setPage={setPage} />
     </>
   );
 };

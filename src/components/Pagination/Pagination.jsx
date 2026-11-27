@@ -3,64 +3,71 @@ import "./pagination.css";
 const Pagination = ({ data, page, setPage }) => {
   const totalPages = Math.ceil(data.count / 100);
 
-  const pagination = (count) => {
+  const getVisiblePages = () => {
     const tab = [];
-    const numberOfPages = Math.ceil(count / 100);
-    for (let i = 1; i <= numberOfPages; i++) {
-      //   console.log(i); // 15 pages
+    const maxVisible = 15;
+
+    let start = Math.max(1, page - 7);
+    let end = Math.min(totalPages, start + maxVisible - 1);
+
+    if (end - start < maxVisible - 1) {
+      start = Math.max(1, end - maxVisible + 1);
+    }
+
+    for (let i = start; i <= end; i++) {
       tab.push(i);
     }
     return tab;
   };
 
+  if (totalPages <= 1) return null;
+
   return (
     <div className="pagination-section">
-      <div className="container">
-        <div className="pagination">
-          <button disabled={page === 1} onClick={() => setPage(1)}>
-            {"<< First"}
-          </button>
-          <button
-            disabled={page <= 1}
-            onClick={() => {
-              setPage((prev) => prev - 1);
-            }}
-          >
-            {"<"}
-          </button>
+      <div className="pagination-bar">
+        <button
+          className="page-btn text-btn"
+          disabled={page === 1}
+          onClick={() => setPage(1)}
+        >
+          {"<< First"}
+        </button>
 
-          {pagination(data.count).map((pageNumber, index) => {
-            return (
-              <button
-                key={index}
-                className={pageNumber === page ? "black-button" : ""}
-                //  <button
-                // key={index}
-                // className={pageNumber === page ? "red-button" : "blue-button"}
-                onClick={() => {
-                  setPage(pageNumber);
-                }}
-              >
-                {pageNumber}
-              </button>
-            );
-          })}
+        <button
+          className="page-btn"
+          disabled={page <= 1}
+          onClick={() => setPage(page - 1)}
+        >
+          {"<"}
+        </button>
 
-          <button
-            disabled={page >= Math.ceil(data.count / 100)}
-            onClick={() => {
-              setPage((prev) => prev + 1);
-            }}
-          >
-            {">"}
-          </button>
-          <button
-            disabled={page === totalPages}
-            onClick={() => setPage(totalPages)}
-          >
-            {"Last >>"}
-          </button>
-        </div>
+        {getVisiblePages(data.count).map((pageNumber, index) => {
+          return (
+            <button
+              key={index}
+              className={`page-btn ${pageNumber === page ? "active" : ""}`}
+              onClick={() => setPage(pageNumber)}
+            >
+              {pageNumber}
+            </button>
+          );
+        })}
+
+        <button
+          className="page-btn"
+          disabled={page >= totalPages}
+          onClick={() => setPage(page + 1)}
+        >
+          {">"}
+        </button>
+
+        <button
+          className="page-btn text-btn"
+          disabled={page === totalPages}
+          onClick={() => setPage(totalPages)}
+        >
+          {"Last >>"}
+        </button>
       </div>
     </div>
   );
