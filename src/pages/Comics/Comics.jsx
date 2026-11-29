@@ -1,24 +1,30 @@
 import "./comics.css";
 
 import { useState, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 
 // Import components
 import PageTitle from "../../components/PageTitle/PageTitle";
+import SearchBar from "../../components/SearchBar/SearchBar";
+import Card from "../../components/Card/Card";
 import Pagination from "../../components/Pagination/Pagination";
 
-const Comics = () => {
+const Comics = ({ favorites, handleToggleFavorite }) => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [search, setSearch] = useState("");
 
-  // Récupération query "page" dans l'URL
+  // Gestion de l'URL (queries)
   const [currentQueryParameters, setSearchParams] = useSearchParams();
   const page = Number(currentQueryParameters.get("page")) || 1;
 
   // Fonction setPage qui change l'URL
   const setPage = (newPage) => {
-    setSearchParams({ page: newPage });
+    setSearchParams((prev) => {
+      prev.set("page", newPage);
+      return prev;
+    });
     window.scrollTo(0, 0);
   };
 
@@ -26,7 +32,7 @@ const Comics = () => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `https://site--marvel-backend--76lhlqrxwg68.code.run/comics?page=${page}`,
+          `https://site--marvel-backend--76lhlqrxwg68.code.run/comics?title=${search}&page=${page}`,
         );
         // console.log(response.data);
         setData(response.data);
@@ -37,7 +43,7 @@ const Comics = () => {
     };
 
     fetchData();
-  }, []);
+  }, [page, search]);
 
   return isLoading ? (
     <div className="container">
@@ -46,29 +52,31 @@ const Comics = () => {
   ) : (
     <>
       <PageTitle title="Comics" label="Total comics" count={data.count} />
+      <SearchBar
+        search={search}
+        setSearch={setSearch}
+        queryKey="title"
+        placeholder="Search a comic..."
+      />
 
       <div className="container">
-        <div>
+        <div className="cards-grid">
           {data.results.map((comic) => {
-            const imageUrl = `${comic.thumbnail.path}.${comic.thumbnail.extension}`;
             return (
-              <article key={comic._id} className="card">
-                <div className="card-top">
-                  <h2>{comic.title}</h2>
-                </div>
-
-                <div className="card-image">
-                  <img src={imageUrl} alt={comic.name} />
-                </div>
-
-                <div className="card-bottom">
-                  {comic.description ? <p>{comic.description}</p> : null}
-                </div>
-              </article>
+              <Card
+                key={comic._id}
+                title={comic.title}
+                element={comic}
+                thumbnail={comic.thumbnail}
+                description={comic.description}
+                favorites={favorites}
+                handleToggleFavorite={handleToggleFavorite}
+              />
             );
           })}
         </div>
       </div>
+
       <Pagination data={data} page={page} setPage={setPage} />
     </>
   );

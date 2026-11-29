@@ -1,0 +1,84 @@
+.card-link {
+  /* display: block; */
+  text-decoration: none;
+  color: var(--black);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 360px;
+  background-color: #ffffff;
+  border: 1px solid var(--black);
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-image {
+  width: 100%;
+  height: 240px;
+  border-bottom: 1px solid var(--black);
+  overflow: hidden;
+  background-color: var(--red);
+  flex-shrink: 0;
+}
+
+.card:hover .card-image {
+  display: none;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.card-infos {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  /* flex: 1; */
+  overflow: hidden;
+}
+
+.card:hover .card-infos {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.card-infos h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card:hover .card-infos h2 {
+  padding-right: 35px;
+}
+
+.card-infos p {
+  font-size: 13px;
+  color: #4a4a4a;
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card:hover .card-infos p {
+  display: block;
+  overflow: visible;
+}

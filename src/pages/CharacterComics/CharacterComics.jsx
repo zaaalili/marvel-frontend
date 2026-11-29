@@ -2,12 +2,13 @@ import "./charactercomics.css";
 
 // Import components
 import PageTitle from "../../components/PageTitle/PageTitle";
+import Card from "../../components/Card/Card";
 
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 
-const CharacterComics = () => {
+const CharacterComics = ({ favorites, handleToggleFavorite }) => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -44,23 +45,19 @@ const CharacterComics = () => {
       />
 
       <div className="container">
-        <div>
-          {data.comics.map((comic, index) => {
-            const imageUrl = `${comic.thumbnail.path}.${comic.thumbnail.extension}`;
+        <div className="cards-grid">
+          {data.comics.map((comic) => {
             return (
-              <article key={index} className="card">
-                <div className="card-top">
-                  <h2>{comic.title}</h2>
-                </div>
-
-                <div className="card-image">
-                  <img src={imageUrl} alt={comic.title} />
-                </div>
-
-                <div className="card-bottom">
-                  {comic.description ? <p>{comic.description}</p> : null}
-                </div>
-              </article>
+              <Card
+                key={comic._id}
+                element={comic}
+                title={comic.title}
+                thumbnail={comic.thumbnail}
+                description={comic.description}
+                // linkTo={`/comic/${comic._id}`}
+                favorites={favorites}
+                handleToggleFavorite={handleToggleFavorite}
+              />
             );
           })}
         </div>

@@ -1,0 +1,23 @@
+.home-section {
+  position: relative;
+  width: 100%;
+  display: flex;
+}
+
+.hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.home-section h1 {
+  position: absolute;
+  top: 200px;
+  left: 40px;
+  color: var(--white);
+  font-weight: 500;
+  font-size: 60px;
+  line-height: 1;
+  text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.85);
+  /* text-transform: uppercase; */
+}

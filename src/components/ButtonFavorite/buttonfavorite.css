@@ -1,0 +1,22 @@
+.fav-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  background-color: var(--white);
+  color: var(--black);
+  border: none;
+  border-left: 1px solid var(--black);
+  border-bottom: 1px solid var(--black);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-btn.active {
+  color: #f4cf04;
+}

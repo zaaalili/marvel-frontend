@@ -1,9 +1,11 @@
 import "./header.css";
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/marvel-logo.webp";
 
 const Header = () => {
+  const location = useLocation();
+
   return (
     <header>
       <div className="container">
@@ -12,15 +14,40 @@ const Header = () => {
         </Link>
 
         <nav className="nav-main">
-          <Link to="/characters">Characters</Link>
-          <Link to="/comics">Comics</Link>
+          <ul>
+            <li>
+              <Link
+                to="/characters"
+                className={location.pathname === "/characters" ? "active" : ""}
+              >
+                Characters
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/comics"
+                className={location.pathname === "/comics" ? "active" : ""}
+              >
+                Comics
+              </Link>
+            </li>
+          </ul>
         </nav>
 
         <nav className="nav-user">
-          {/* <Link to="/login">Log in</Link>
-          <Link to="/signup">Sign up</Link>
-          <Link to="/">Sign out</Link> */}
-          <Link to="/favorites">Favorites</Link>
+          <ul>
+            {/* <li><Link to="/login">Log in</Link></li>
+            <li><Link to="/signup">Sign up</Link></li>
+            <li><Link to="/">Sign out</Link></li> */}
+            <li>
+              <Link
+                to="/favorites"
+                className={location.pathname === "/favorites" ? "active" : ""}
+              >
+                Favorites
+              </Link>
+            </li>
+          </ul>
         </nav>
       </div>
     </header>
